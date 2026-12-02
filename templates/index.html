@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="wrap graphic-home">
+    <div class="chapter"><span>PORTFOLIO</span></div>
+    <section class="poster" aria-label="Introduction">
+        <div class="poster-copy">
+            <p class="eyebrow poster-label"><span class="signal-dot"></span>{{ profile.availability or brand.greeting or 'OHH, ADA TAMU.' }}</p>
+            <h1>WELCOME<br><span>INVESTOR</span><br>KU<span class="poster-period">.</span></h1>
+            <div class="poster-identity">
+                <h2>{{ profile.title or 'Hai! Kenalin aku Hidayah Fitroh Nur Muhamad' }}</h2>
+                <p>{{ profile.subtitle or 'Graphic Designer & Filmmaker.' }}</p>
+                <p class="preserve">{{ profile.body or 'Kadang desain, kadang sesi potret, kadang kidding kadang kidding.' }}</p>
+            </div>
+            <div class="actions"><a class="button pink" href="{{ url_for('work') }}">Explore work ↗</a><a class="button outline" href="{{ url_for('cv') }}">Kenalan dulu</a></div>
+        </div>
+        <div class="poster-art editorial-portrait">
+
+            <img class="maker"
+                src="{{ url_for('upload', name=profile.image) if profile.image else url_for('static', filename='art/profile.png') }}"
+                alt="Foto profil">
+        </div>
+    </section>
+    <div class="signal-strip"><span>STATUS: {{ about.learning or 'Open to Work' }}</span></div>
+    {% if groups.skills %}<div class="tool-line">{% for r in groups.skills %}<span>{{ r.data.title }}</span>{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

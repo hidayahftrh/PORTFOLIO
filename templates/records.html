@@ -1,0 +1,60 @@
+{% macro record_card(r,kind,detail=false) %}
+    {% set d=r.data %}
+    <article class="record panel" {% if kind=='projects' %}data-category="{{ d.category }}" data-search="{{ d.title }} {{ d.body }} {{ d.stack }}"{% endif %}>
+        {% if d.image %}
+            <img class="record-image" loading="lazy" src="{{ url_for('upload',name=d.image) }}" alt="{{ d.title }}" width="640" height="360">
+        {% endif %}
+        {% if kind=='projects' and not d.image %}
+            <div class="project-placeholder" aria-hidden="true"><img src="{{ url_for('static',filename='art/work.png') }}" alt="" width="70" height="70"><span>PROJECT / NO IMAGE</span>
+            </div>
+        {% endif %}
+        {% if d.category %}
+            <span class="eyebrow">{{ d.category }}</span>
+        {% endif %}
+        <h3>{{ d.title }}</h3>
+        {% if d.subtitle %}
+            <p class="headline">{{ d.subtitle }}</p>
+        {% endif %}
+        {% if d.start %}
+            <small>{{ d.start }} — {{ d.end or ('Present' if kind in ['education','organization','experience'] else '—') }}</small>
+        {% endif %}
+        {% if d.level %}
+            <span class="tag">{{ d.level }}</span>
+        {% endif %}
+        {% if d.year or d.progress %}
+            <small>{{ d.year }} {{ d.progress }}</small>
+        {% endif %}
+        {% if d.body %}
+            <p class="preserve">{{ d.body }}</p>
+        {% endif %}
+        {% if d.stack %}
+            <p class="tag">{{ d.stack }}</p>
+        {% endif %}
+        {% if d.location or d.availability %}
+            <p>{{ d.location }} {{ d.availability }}</p>
+        {% endif %}
+        {% for field,label in [('interests','Interests'),('learning','Currently learning'),('goals','Goals'),('credential','Credential ID')] %}
+            {% if d[field] %}
+                <div id="field-{{ field }}-{{ r.id }}">
+                    <h4>{{ label }}</h4>
+                    <p class="preserve">{{ d[field] }}</p>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% if d.email %}
+            <a href="mailto:{{ d.email }}">{{ d.email }}</a>
+        {% endif %}
+        <div class="actions">
+            {% if kind=='projects' and not detail %}
+                <a class="button outline" href="{{ url_for('project',id=r.id) }}">View case study →</a>
+                <button class="button outline preview-btn" type="button" data-title="{{ d.title }}" data-body="{{ d.body }}" data-url="{{ url_for('project',id=r.id) }}">Preview</button>
+            {% endif %}
+            {% if d.url %}
+                <a href="{{ d.url }}" rel="noopener noreferrer">{{ 'Live demo' if kind=='projects' else 'Open link' }} ↗</a>
+            {% endif %}
+            {% if d.github %}
+                <a href="{{ d.github }}" rel="noopener noreferrer">GitHub ↗</a>
+            {% endif %}
+        </div>
+    </article>
+{% endmacro %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}Skills · Portfolio{% endblock %}
+{% block content %}
+<div class="wrap graphic-page page-skills">
+    <div class="chapter"><span>PORTOFOLIO</span></div>
+        <section id="skills" class="section page-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE TOOLKIT</span>
+                    <h2>Skills<span class="punct">.</span>
+                    </h2>
+                </div>
+                <p>Tools I use, learn, and experiment with.</p>
+            </div>
+            {% if groups.skills %}
+                <div class="record-grid skills-grid">
+                    {% for r in groups.skills %}{{ record_card(r,'skills') }}{% endfor %}
+                </div>
+            {% else %}
+                <div class="empty panel">No published skills yet.</div>
+            {% endif %}
+        </section>
+
+</div>
+{% endblock %}

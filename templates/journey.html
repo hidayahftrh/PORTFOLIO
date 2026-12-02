@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}Journey · Portfolio{% endblock %}
+{% block content %}
+<div class="wrap graphic-page page-journey">
+    <div class="chapter"><span>PORTOFOLIO</span></div>
+        <section id="education" class="section page-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">KEEP LEARNING</span>
+                    <h2>Education<span class="punct">.</span>
+                    </h2>
+                </div>
+            </div>
+            <div class="timeline">
+                {% for r in groups.education %}{{ record_card(r,'education') }}{% else %}
+                    <div class="empty panel">No published education records yet.</div>
+                {% endfor %}
+            </div>
+        </section>
+        <section id="experience" class="section page-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">REAL-WORLD LEARNING</span>
+                    <h2>Experience<span class="punct">.</span>
+                    </h2>
+                </div>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <h3 class="subheading">Organization</h3>
+                    <div class="timeline">
+                        {% for r in groups.organization %}{{ record_card(r,'organization') }}{% else %}
+                            <div class="empty panel">No published organization experience yet.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div>
+                    <h3 class="subheading">Work experience</h3>
+                    <div class="timeline">
+                        {% for r in groups.experience %}{{ record_card(r,'experience') }}{% else %}
+                            <div class="empty panel">No published work experience yet.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+</div>
+{% endblock %}

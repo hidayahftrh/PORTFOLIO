@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" role="img" aria-label="Graphic illustration of a developer">
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".15"/></pattern></defs>
+<path fill="#2549e8" d="M0 0h560v560H0z"/><path fill="url(#grid)" d="M0 0h560v560H0z"/>
+<circle cx="278" cy="262" r="188" fill="none" stroke="#f0f0e9" stroke-width="2" stroke-dasharray="10 10"/><circle cx="278" cy="262" r="156" fill="#d5f542" stroke="#14151a" stroke-width="4"/>
+<g stroke="#14151a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M139 439V357q0-50 79-77l95-6q84 17 100 73l13 92" fill="#ff593d"/><path d="m213 291 65 62 50-62-13-31h-91z" fill="#f0f0e9"/><path d="M206 220q-26-71 26-105 25-19 66-12 72 4 83 63l-9 64-25 47q-33 35-72 24-44-7-59-52z" fill="#eab991"/>
+<path d="M203 224q-15-45-6-80l20-18-9-22 37 2 16-23 25 14 28-13 14 20 32-2 22 27 13 34-17 50-11-47-24-11-18 13-26-24-26 18-26-8-12 50z" fill="#14151a"/>
+<path d="M225 184h58v43h-58zM296 184h61v43h-61z" fill="#f0f0e9"/><path d="M283 197h13"/><circle cx="260" cy="205" r="5" fill="#14151a"/><circle cx="331" cy="205" r="5" fill="#14151a"/><path d="m290 213-7 20 12 4m-22 17q20 15 37-1" fill="none"/>
+<path d="m151 365 53 20 28 45-83 10-32-24z" fill="#eab991"/><path d="m399 365-40 27-21 43 84 5 15-31z" fill="#eab991"/>
+<path d="M176 337h205l-25 109H151z" fill="#14151a"/><path d="m254 374-17 15 17 14m42-29 17 15-17 14m-14-36-13 43" stroke="#d5f542" fill="none"/><path d="M110 447h337v19H110z" fill="#f0f0e9"/>
+</g>
+<g fill="#f0f0e9" font-family="monospace" font-size="15" font-weight="bold"><text x="26" y="34">SYSTEM / 001</text><text x="26" y="535">INPUT → PROCESS → OUTPUT</text><text x="485" y="535">06.0</text></g>
+<g stroke="#f0f0e9" stroke-width="3" fill="none"><path d="M25 60v35M8 77h34M515 65v35M498 82h34M26 475v26M13 488h26"/><path d="m466 123 39 0v39m0-39-42 42"/></g>
+<path d="M429 282h91v48h-91z" fill="#f0f0e9" stroke="#14151a" stroke-width="3"/><text x="474" y="313" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="19" fill="#14151a">&lt;/&gt;</text>
+</svg>

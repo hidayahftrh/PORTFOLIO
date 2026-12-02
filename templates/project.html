@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}{{ record.data.title }} · Project{% endblock %}
+{% block content %}
+    <article class="wrap detail">
+        <a class="back" href="{{ url_for('work') }}">← Selected works</a>
+        <span class="eyebrow">PROJECT / CASE STUDY</span>
+        <h1>{{ record.data.title }}</h1>{{ record_card(record,'projects',true) }}{% for field,label in [('problem','Problem & objectives'),('solution','Process & solution'),('contribution','My contribution'),('results','Results & documentation')] %}
+        {% if record.data[field] %}
+            <section class="panel">
+                <h2>{{ label }}</h2>
+                <p class="preserve">{{ record.data[field] }}</p>
+            </section>
+        {% endif %}
+    {% endfor %}
+</article>
+{% endblock %}

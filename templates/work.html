@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}Work · Portfolio{% endblock %}
+{% block content %}
+<div class="wrap graphic-page page-work">
+    <div class="chapter"><span>PORTOFOLIO</span></div>
+        <section id="projects" class="section page-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE GOOD STUFF</span>
+                    <h2>Selected works<span class="punct">.</span>
+                    </h2>
+                </div>
+                <p>Ideas, experiments, and things I’ve built along the way.</p>
+            </div>
+            {% if groups.projects %}
+                <div class="filterbar">
+                    <label class="sr-only" for="project-search">Search projects</label>
+                    <input id="project-search" type="search" placeholder="Search projects…">
+                    <label class="sr-only" for="project-category">Category</label>
+                    <select id="project-category">
+                        <option value="">All categories</option>
+                        {% for c in groups.projects|map(attribute='data.category')|unique %}
+                            <option value="{{ c }}">{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="record-grid project-grid" id="project-grid">
+                    {% for r in groups.projects %}{{ record_card(r,'projects') }}{% endfor %}
+                </div>
+                <p id="no-projects" class="empty" hidden>No matching projects.</p>
+            {% else %}
+                <div class="empty panel">
+                    <span class="empty-icon">✎</span>
+                    <h3>Something is in the works.</h3>
+                    <p>Published projects will appear here.</p>
+                </div>
+            {% endif %}
+        </section>
+
+</div>
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="preview-title">
+        <div class="dialog-top">
+            <span class="eyebrow">PROJECT PREVIEW</span>
+            <button type="button" class="icon-btn" id="close-preview" aria-label="Close preview">×</button>
+        </div>
+        <h2 id="preview-title">
+        </h2>
+        <p id="preview-body" class="preserve">
+        </p>
+        <a id="preview-link" class="button pink" href="#">Full case study ↗</a>
+    </dialog>
+{% endblock %}

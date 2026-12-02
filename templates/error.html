@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+    <section class="wrap error-page tile">
+        <span class="eyebrow">OOPS! ✳</span>
+        <h1>{{ code }}</h1>
+        <p>{{ message }}</p>
+        <a class="button pink" href="{{ url_for('index') }}">Back to home ↗</a>
+    </section>
+{% endblock %}

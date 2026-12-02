@@ -1,0 +1,55 @@
+{% extends 'admin_base.html' %}
+{% block admin_content %}
+    <a class="back" href="{{ url_for('manage',kind=kind) }}">← {{ modules[kind][0] }}</a>
+    <h1>{{ 'Edit' if id else 'Add' }} {{ modules[kind][0] }}</h1>
+    <p>Required fields are marked with an asterisk. Draft content stays private.</p>
+    <form method="post" enctype="multipart/form-data" class="panel edit-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for f in modules[kind][2] %}
+            <div class="field">
+                <label for="f-{{ f.name }}">{{ f.label }}{% if f.required %} *{% endif %}
+                </label>
+                {% if f.kind=='textarea' %}
+                    <textarea id="f-{{ f.name }}" name="{{ f.name }}" rows="4" maxlength="{{ f.limit }}" {% if f.required %}required{% endif %}>{{ values.get(f.name,'') }}</textarea>
+                {% elif f.kind=='select' %}
+                    <select id="f-{{ f.name }}" name="{{ f.name }}">
+                        <option value="">Choose an option</option>
+                        {% for o in f.options %}
+                            <option {% if values.get(f.name)==o %}selected{% endif %}>{{ o }}</option>
+                        {% endfor %}
+                    </select>
+                {% elif f.kind=='image' %}
+                    {% if values.get('image') %}
+                        <img class="existing-image" src="{{ url_for('upload',name=values.image) }}" alt="Current image">
+                        <label class="check">
+                            <input type="checkbox" name="remove_image" value="1"> Remove current image</label>
+                    {% endif %}
+                    <input id="f-image" type="file" name="image" accept="image/png,image/jpeg,image/webp">
+                    <small>PNG, JPEG or WebP · maximum 100 MB</small>
+                {% else %}
+                    <input id="f-{{ f.name }}" name="{{ f.name }}" type="{{ f.kind }}" value="{{ values.get(f.name,'') }}" maxlength="{{ f.limit }}" {% if f.required %}required{% endif %}>
+                {% endif %}
+                {% if errors.get(f.name) %}
+                    <p class="field-error" role="alert">{{ errors[f.name] }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <label>Status<select name="status">
+                <option value="draft" {% if values.get('status')=='draft' %}selected{% endif %}>Draft</option>
+                <option value="published" {% if values.get('status')=='published' %}selected{% endif %}>Published</option>
+            </select>
+        </label>
+        {% if errors.status %}
+            <p class="field-error">{{ errors.status }}</p>
+        {% endif %}
+        <label>Display order<input name="sort_order" type="number" min="0" max="9999" value="{{ values.get('sort_order',0) }}">
+        </label>
+        {% if errors.sort_order %}
+            <p class="field-error">{{ errors.sort_order }}</p>
+        {% endif %}
+        <div class="actions">
+            <button class="button primary" type="submit">Save record</button>
+            <a class="button outline" href="{{ url_for('manage',kind=kind) }}">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

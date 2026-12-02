@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}CV · Portfolio{% endblock %}
+{% block content %}
+    <section class="wrap cv-page">
+        <span class="eyebrow">QUICK CV</span>
+        <div class="cv-heading">
+            {% if profile.image %}
+                <img class="portrait" src="{{ url_for('upload',name=profile.image) }}" alt="Profile photo">
+            {% endif %}
+            <div>
+                <h1>{{ profile.title|default('Hidayah Fitroh Nur Muhamad',true) }}</h1>
+                <p>{{ profile.body }}</p>
+                <small>{{ profile.location }} {{ profile.availability }}</small>
+            </div>
+            <button class="button primary no-print" id="print-cv">Print / Save as PDF ↓</button>
+        </div>
+        {% for kind,rows in groups %}
+            {% if rows %}
+                <section class="record-group">
+                    <h2>{{ modules[kind][0] }}</h2>
+                    <div class="record-grid">
+                        {% for r in rows %}{{ record_card(r,kind) }}{% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        {% endfor %}
+        {% if not profile %}
+        {% endif %}
+    </section>
+{% endblock %}

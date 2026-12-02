@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}About · Portfolio{% endblock %}
+{% block content %}
+<div class="wrap graphic-page page-about">
+    <div class="chapter"><span>PORTOFOLIO</span></div>
+        <section id="about" class="section page-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">A LITTLE MORE</span>
+                    <h2>About me<span class="punct">.</span>
+                    </h2>
+                </div>
+            </div>
+            <div class="about-grid">
+                <article class="panel about-main">
+                    <span class="eyebrow">MY STORY ✳</span>
+                    <h3>{{ about.title or 'Always learning.' }}</h3>
+                    <p class="preserve">{{ about.body or 'More about my story will be shared here.' }}</p>
+                </article>
+                <article class="panel about-side">
+                    <span class="eyebrow">INTERESTS & GOALS</span>
+                    <h3>For my life.</h3>
+                    <p class="preserve">{{ about.interests or 'Curiosity is a good place to start.' }}</p>
+                    {% if about.goals %}
+                        <p class="preserve">{{ about.goals }}</p>
+                    {% endif %}
+                    {% if profile.quote %}<p class="preserve">“{{ profile.quote }}”</p>{% endif %}
+                    {% if profile.location %}
+                        <span class="tag">{{ profile.location }}</span>
+                    {% endif %}
+                </article>
+            </div>
+        </section>
+
+</div>
+{% endblock %}

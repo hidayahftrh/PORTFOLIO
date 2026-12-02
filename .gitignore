@@ -1,0 +1,37 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database and private files
+instance/
+*.sqlite3
+*.sqlite
+*.db
+secret.key
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+
+# Preview files
+preview/
+
+# Temporary files
+*.log
+*.zip
+
+# Editor settings
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db

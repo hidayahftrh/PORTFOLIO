@@ -1,0 +1,41 @@
+{% extends 'admin_base.html' %}
+{% block admin_content %}
+    <span class="eyebrow">GENERAL / OVERVIEW</span>
+    <h1>Dashboard</h1>
+    <p>Manage and maintain your portfolio content.</p>
+    <div class="stats-grid">
+        {% for key in ['projects','skills','education','certifications'] %}
+            <a class="panel stat" href="{{ url_for('manage',kind=key) }}">
+                <small>{{ modules[key][0] }}</small>
+                <strong>{{ counts[key] }}</strong>
+                <small>Total records</small>
+            </a>
+        {% endfor %}
+    </div>
+    <div class="admin-panels">
+        <section class="panel">
+            <h2>Recent activity</h2>
+            {% for row in activity %}
+                <div class="activity">
+                    <b>{{ row.action }}</b>
+                    <small>{{ row.created_at }}</small>
+                </div>
+            {% else %}
+                <p>No changes yet. Add your first record.</p>
+            {% endfor %}
+        </section>
+        <section class="panel">
+            <h2>Content completeness</h2>
+            {% for key,m in modules.items() %}
+                <a class="activity" href="{{ url_for('manage',kind=key) }}">
+                    <span>{{ m[0] }}</span>
+                    <small>{{ '✓ Record exists' if counts[key] else 'Not added' }}</small>
+                </a>
+            {% endfor %}
+        </section>
+    </div>
+    <div class="actions">
+        <a class="button primary" href="{{ url_for('edit',kind='projects') }}">+ Add project</a>
+        <a class="button outline" href="{{ url_for('manage',kind='profile') }}">Manage profile</a>
+    </div>
+{% endblock %}

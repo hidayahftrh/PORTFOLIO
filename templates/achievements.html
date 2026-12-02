@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}Achievements · Portfolio{% endblock %}
+{% block content %}
+<div class="wrap graphic-page page-achievements">
+    <div class="chapter"><span>PORTOFOLIO</span></div>
+        <section id="achievements" class="section page-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LITTLE WINS</span>
+                    <h2>Achievements<span class="punct">.</span>
+                    </h2>
+                </div>
+                <p>Milestones and certifications.</p>
+            </div>
+            <h3 class="subheading">Certifications</h3>
+            <div class="record-grid">
+                {% for r in groups.certifications %}{{ record_card(r,'certifications') }}{% else %}
+                    <div class="empty panel">No published certifications yet.</div>
+                {% endfor %}
+            </div>
+            <h3 class="subheading">Awards & achievements</h3>
+            <div class="record-grid">
+                {% for r in groups.achievements %}{{ record_card(r,'achievements') }}{% else %}
+                    <div class="empty panel">No published achievements yet.</div>
+                {% endfor %}
+            </div>
+        </section>
+
+</div>
+{% endblock %}

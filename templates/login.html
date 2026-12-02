@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block bodyclass %}admin login-page{% endblock %}
+{% block header %}
+{% endblock %}
+{% block footer %}
+{% endblock %}
+{% block content %}
+    <div class="login-layout">
+        <div class="login-art">
+            <img src="{{ url_for('static',filename='art/me.png') }}" alt="Comic developer illustration">
+        </div>
+        <div class="login-form">
+            <button id="theme-toggle" type="button" class="icon-btn login-theme" aria-label="Switch color theme">☾</button>
+            <span class="eyebrow">PORTFOLIO MANAGEMENT</span>
+            <h1>Welcome back.</h1>
+            <p>Sign in to manage your portfolio.</p>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label>Username<input name="username" required autocomplete="username" maxlength="100">
+                </label>
+                <label>Password<input type="password" name="password" required autocomplete="current-password">
+                </label>
+                <button class="button primary" type="submit">Sign in</button>
+            </form>
+            <a class="back" href="{{ url_for('index') }}">← Back to portfolio</a>
+        </div>
+    </div>
+{% endblock %}

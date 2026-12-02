@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from 'records.html' import record_card %}
+{% block title %}Contact · Portfolio{% endblock %}
+{% block content %}
+<div class="wrap graphic-page page-contact">
+    <div class="chapter">
+        <section id="contact" class="section contact-block panel">
+            <div>
+                <span class="eyebrow">HELLO! ✳</span>
+                <h2>{{ contact.title or 'Let’s make something cool.' }}</h2>
+                <p class="preserve">{{ contact.body or 'Have an idea or opportunity? I’d love to hear from you.' }}</p>
+                {% if contact.goals %}
+                    <p>{{ contact.goals }}</p>
+                {% endif %}
+                <div class="actions">
+                    {% if contact.email %}
+                        <a class="button yellow" href="mailto:{{ contact.email }}">Email me ↗</a>
+                        <button type="button" class="button outline" data-copy="{{ contact.email }}">Copy email</button>
+                    {% endif %}
+                    <a class="button outline" href="{{ url_for('cv') }}">Kerja Sama</a>
+                </div>
+            </div>
+            <div class="socials">
+                {% for r in groups.social %}
+                    <a class="button" href="{{ r.data.url }}" rel="noopener noreferrer">{{ r.data.title }} ↗</a>
+                {% endfor %}
+                {% if not contact.email and not groups.social %}
+                    <p>Contact links will appear once published.</p>
+                {% endif %}
+            </div>
+        </section>
+
+</div>
+{% endblock %}

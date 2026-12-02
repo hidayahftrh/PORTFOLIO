@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="description" content="Personal developer portfolio — projects, skills and experience">
+        <meta name="color-scheme" content="light dark">
+        <title>
+            {% block title %}{{ profile.title|default }} Portfolio{% endblock %}
+        </title>
+        <link rel="icon" href="{{ url_for('static',filename='art/click.png') }}">
+        <script>
+            // Gunakan tema terakhir sebelum halaman ditampilkan.
+            try {
+                const savedTheme = localStorage.getItem('portfolio-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            } catch (error) {
+                // Tema default tetap berfungsi jika penyimpanan tidak tersedia.
+            }
+        </script>
+        <script>
+            // Halaman tujuan membaca arah zoom sebelum konten ditampilkan.
+            try {
+                const pending = JSON.parse(sessionStorage.getItem('page-zoom') || 'null');
+                sessionStorage.removeItem('page-zoom');
+                const motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!motionOff && pending && pending.path === location.pathname) {
+                    if (pending.direction === 'in' || pending.direction === 'out') {
+                        document.documentElement.dataset.zoom = 'enter-' + pending.direction;
+                    }
+                }
+            } catch (error) {
+                // Jika sessionStorage diblokir, halaman tetap tampil normal.
+            }
+        </script>
+        <link rel="stylesheet" href="{{ url_for('static',filename='css/site.css') }}">
+        <script defer src="{{ url_for('static',filename='js/site.js') }}">
+        </script>
+    </head>
+    <body class="{% block bodyclass %}{% endblock %}">
+    <a class="skip" href="#main">Skip to content</a>
+    {# Navbar publik, termasuk tombol Admin. #}
+    {% block header %}
+        <header class="topbar wrap">
+            <a class="logo" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static',filename='art/click.png') }}" width="34" height="34" alt="">
+                <span>{{ brand.title if brand.title and brand.title|lower not in ['the living pixel universe','pixel universe'] else 'PORTFOLIO' }}<span class="logo-star"></span>
+                </span>
+            </a>
+            <nav id="menu" aria-label="Main navigation">
+                {% for endpoint, label in [('index','Home'),('work','Work'),('skills','Skills'),('about','About'),('journey','Journey'),('achievements','Awards')] %}
+                    <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint == 'work' and request.endpoint == 'project') %}aria-current="page"{% endif %}>{{ label }}</a>
+                {% endfor %}
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">☾</button>
+                <a class="button pink nav-contact" href="{{ url_for('contact') }}">Let's talk ↗</a>
+                <a class="button yellow nav-admin" href="{{ url_for('dashboard') }}">Admin</a>
+                <button class="icon-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation">☰</button>
+            </div>
+        </header>
+    {% endblock %}
+    {% with messages=get_flashed_messages(with_categories=true) %}
+        {% for category,message in messages %}
+            <div class="flash {{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    <main id="main">
+        {% block content %}
+        {% endblock %}
+    </main>
+    {% block footer %}
+        <footer class="wrap site-footer">
+            <p>&copy; 2026</p>
+        </footer>
+    {% endblock %}
+    {# Ikon dan judul halaman tujuan untuk loading saat dokumen baru tampil. #}
+    {% set loading_pages = {
+        'index': ('Home', 'click.png'),
+        'work': ('Work', 'work.png'),
+        'skills': ('Skills', 'skills.png'),
+        'about': ('About', 'me.png'),
+        'journey': ('Journey', 'journey.png'),
+        'achievements': ('Achievements', 'achievements.png'),
+        'contact': ('Contact', 'contact.svg'),
+        'cv': ('Curriculum Vitae', 'cv.svg'),
+        'project': ('Project Detail', 'work.png')
+    } %}
+    {% set loading_page = loading_pages.get(request.endpoint, ('Home', 'click.png')) %}
+    <div id="page-loader" data-art="{{ url_for('static', filename='art/') }}" aria-hidden="true">
+        <div class="loader-content">
+            <img id="loader-icon" src="{{ url_for('static', filename='art/' + loading_page[1]) }}" width="64" height="64" alt="">
+            <span class="loader-caption">Opening page</span>
+            <strong id="loader-title">{{ loading_page[0] }}</strong>
+            <div class="loader-dots"><span></span><span></span><span></span></div>
+        </div>
+    </div>
+    <div id="toast" role="status" hidden>
+    </div>
+</body>
+</html>

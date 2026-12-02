@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block bodyclass %}admin{% endblock %}
+{% block header %}
+    <header class="admin-header">
+        <a class="logo" href="{{ url_for('dashboard') }}">◈ Portfolio Admin</a>
+        <div class="actions">
+            <a href="{{ url_for('index') }}">View website ↗</a>
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+            <button id="admin-menu-toggle" class="icon-btn" aria-expanded="false" aria-controls="admin-sidebar">☰</button>
+        </div>
+    </header>
+{% endblock %}
+{% block content %}
+    <div class="admin-layout">
+        <aside id="admin-sidebar" class="sidebar">
+            <span class="eyebrow">GENERAL</span>
+            <a href="{{ url_for('dashboard') }}" {% if request.endpoint=='dashboard' %}aria-current="page"{% endif %}>Overview</a>
+            <span class="eyebrow">MANAGEMENT</span>
+            {% for key,m in modules.items() %}
+                <a href="{{ url_for('manage',kind=key) }}" {% if kind|default('')==key %}aria-current="page"{% endif %}>{{ m[0] }}</a>
+            {% endfor %}
+            <form action="{{ url_for('logout') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="button outline" type="submit">Log out</button>
+            </form>
+        </aside>
+        <section class="admin-content">
+            {% block admin_content %}
+            {% endblock %}
+        </section>
+    </div>
+{% endblock %}
+{% block footer %}
+{% endblock %}
